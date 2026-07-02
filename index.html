@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="az" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tural Osman</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#FDFBF7; --bg2:#2D6A4F; --bg3:#E8E4DC;
+  --navy:#1B2A4A; --terra:#C05C46; --terra2:#A04836;
+  --text:#2C2C2C; --muted:#6B7280; --border:#DDD8CE;
+  --card-bg:#FFFFFF; --nav-bg:#2D6A4F;
+  --shadow:0 2px 20px rgba(27,42,74,0.07);
+  --shadow-hover:0 8px 32px rgba(27,42,74,0.13);
+  --research-bg:#2D6A4F;
+}
+[data-theme="dark"] {
+  --bg:#0f1117; --bg2:#1e4035; --bg3:#1e2535;
+  --navy:#7aa7e8; --terra:#e07a63; --terra2:#c9603f;
+  --text:#e2e8f0; --muted:#94a3b8; --border:#2d3748;
+  --card-bg:#161b27; --nav-bg:#1e4035;
+  --shadow:0 2px 20px rgba(0,0,0,0.3);
+  --shadow-hover:0 8px 32px rgba(0,0,0,0.4);
+  --research-bg:#1e4035;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.75;transition:background 0.3s,color 0.3s;}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:100;background:var(--nav-bg);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:space-between;padding:0 3rem;height:68px;transition:background 0.3s;}
+.logo{text-decoration:none;display:block;}
+.logo-name{font-family:'Playfair Display',serif;font-size:1.2rem;color:#fff;font-weight:700;}
+.logo-sub{font-size:0.68rem;color:rgba(255,255,255,0.65);letter-spacing:2px;text-transform:uppercase;}
+.nav-right{display:flex;align-items:center;gap:2rem;}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.82rem;font-weight:500;transition:color 0.2s;}
+.nav-links a:hover{color:#fff;}
+.theme-btn{background:none;border:1px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.75);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.theme-btn:hover{border-color:#fff;color:#fff;}
+
+/* BACK TO TOP */
+#back-top{position:fixed;bottom:2rem;right:2rem;z-index:200;background:var(--navy);color:#fff;border:none;border-radius:50%;width:44px;height:44px;font-size:1.1rem;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:var(--shadow-hover);transition:background 0.2s;}
+#back-top:hover{background:var(--terra);}
+#back-top.visible{display:flex;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:8rem 2rem 5rem;position:relative;overflow:hidden;background:var(--bg);}
+.hero-bg-text{position:absolute;font-size:22rem;color:rgba(27,42,74,0.04);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;user-select:none;font-family:'Playfair Display',serif;line-height:1;}
+.hero-inner{max-width:680px;position:relative;}
+.hero-eyebrow{font-family:'Inter',sans-serif;font-size:0.75rem;letter-spacing:3px;color:var(--terra);text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;justify-content:center;gap:0.8rem;}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';display:block;height:1px;width:40px;background:var(--terra);opacity:0.5;}
+.hero h1{font-size:clamp(2.8rem,6vw,4.5rem);font-weight:700;color:var(--navy);line-height:1.1;margin-bottom:0.3rem;}
+.hero-title-sub{font-family:'Inter',sans-serif;font-size:0.78rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:2.5rem;}
+.hero-quote-box{border-left:3px solid rgba(90,160,110,0.8);padding:0.9rem 1.4rem;text-align:left;margin:2rem auto;max-width:520px;background:rgba(90,160,110,0.13);border-radius:0 6px 6px 0;}
+.hero-quote-box blockquote{font-family:'Playfair Display',serif;font-size:0.92rem;color:var(--text);font-style:italic;line-height:1.75;}
+.hadith-src{margin-top:0.5rem;font-family:'Inter',sans-serif;font-size:0.78rem;color:#1e6b3f;font-weight:600;}
+[data-theme="dark"] .hadith-src{color:#52b788;}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem;}
+.btn{padding:0.75rem 2rem;border-radius:3px;font-family:'Inter',sans-serif;font-size:0.85rem;font-weight:500;cursor:pointer;text-decoration:none;transition:all 0.25s;letter-spacing:0.5px;display:inline-block;}
+.btn-primary{background:var(--navy);color:#fff;border:none;}
+.btn-primary:hover{background:var(--terra);}
+.btn-outline{border:1.5px solid var(--navy);color:var(--navy);background:transparent;}
+.btn-outline:hover{background:var(--navy);color:#fff;}
+.btn-terra{background:var(--terra);color:#fff;border:none;}
+.btn-terra:hover{background:var(--terra2);}
+
+/* SECTIONS */
+section{padding:6rem 2rem;}
+.section-alt{background:var(--bg2);}
+.section-research{background:var(--research-bg);}
+.container{max-width:1100px;margin:0 auto;}
+.section-eyebrow{font-family:'Inter',sans-serif;font-size:0.7rem;letter-spacing:3px;color:var(--terra);text-transform:uppercase;margin-bottom:0.6rem;}
+.section-title{font-size:clamp(1.8rem,3vw,2.5rem);color:var(--navy);margin-bottom:1rem;}
+.section-desc{color:var(--muted);font-size:0.95rem;max-width:560px;line-height:1.7;}
+.section-divider{border:none;border-top:1px solid var(--border);margin:3.5rem 0;}
+
+/* GREEN SECTION TEXT — research + dushunce */
+.section-research .section-eyebrow,
+.section-research .section-title,
+.section-research .section-desc { color:#fff; }
+.section-research .card{background:var(--card-bg);border-color:var(--border);}
+.section-research .card h3{color:var(--navy);}
+.section-research .card p{color:var(--muted);}
+.section-research .card-date{color:var(--border);}
+.section-research .card-tag{color:var(--terra);}
+.section-research .card-link{color:var(--terra);}
+.section-research .card:hover{background:var(--card-bg);box-shadow:var(--shadow-hover);}
+.section-research .badge-egsw{background:var(--navy);color:#fff;}
+
+#dushunce .section-eyebrow,
+#dushunce .section-title,
+#dushunce .section-desc,
+#dushunce .yt-section-title { color:#fff; }
+#dushunce .dtab { color:rgba(255,255,255,0.6); border-bottom-color:transparent; }
+#dushunce .dtab.active,
+#dushunce .dtab:hover { color:#fff; border-bottom-color:#fff; }
+#dushunce .dushunce-tabs { border-bottom-color:rgba(255,255,255,0.25); }
+#dushunce .bftag { color:rgba(255,255,255,0.7); border-color:rgba(255,255,255,0.3); background:transparent; }
+#dushunce .bftag.active,
+#dushunce .bftag:hover { color:#fff; border-color:#fff; background:rgba(255,255,255,0.12); }
+#dushunce .section-divider { border-top-color:rgba(255,255,255,0.2); }
+#dushunce #yt-status { color:rgba(255,255,255,0.7); }
+#dushunce .kose-box h3,
+#dushunce .kose-box p { color:#fff; }
+#dushunce .kose-box { background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2); }
+#dushunce .kose-box .btn-outline { border-color:#fff; color:#fff; }
+#dushunce .kose-box .btn-outline:hover { background:#fff; color:var(--navy); }
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:5fr 7fr;gap:5rem;align-items:start;margin-top:3rem;}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr;gap:2.5rem;}}
+.about-img{border-radius:4px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);aspect-ratio:3/4;}
+.about-img img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;}
+.about-text p{color:var(--muted);font-size:0.95rem;margin-bottom:1rem;line-height:1.8;}
+.tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem;}
+.tag{border:1px solid var(--border);color:var(--muted);font-family:'Inter',sans-serif;font-size:0.72rem;padding:0.3rem 0.9rem;border-radius:2px;}
+
+/* CARDS */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.8rem;margin-top:2.5rem;}
+.card{background:var(--card-bg);border:1px solid var(--border);border-radius:4px;padding:2rem;transition:transform 0.3s,box-shadow 0.3s;cursor:pointer;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--terra);transform:scaleY(0);transform-origin:bottom;transition:transform 0.3s;}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);}
+.card:hover::before{transform:scaleY(1);}
+.card-tag{font-size:0.68rem;letter-spacing:2px;color:var(--terra);text-transform:uppercase;margin-bottom:0.8rem;font-family:'Inter',sans-serif;}
+.card h3{font-size:1rem;color:var(--navy);margin-bottom:0.6rem;line-height:1.5;}
+.card p{color:var(--muted);font-size:0.85rem;line-height:1.65;}
+.card-date{font-size:0.72rem;color:var(--border);margin-top:1rem;font-family:'Inter',sans-serif;}
+.card-link{display:inline-block;margin-top:1rem;font-size:0.78rem;color:var(--terra);text-decoration:none;font-weight:500;}
+.badge{display:inline-block;font-size:0.62rem;font-weight:600;letter-spacing:1px;padding:0.18rem 0.55rem;border-radius:2px;text-transform:uppercase;font-family:'Inter',sans-serif;margin-right:0.3rem;}
+.badge-egsw{background:var(--navy);color:#fff;}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:500;align-items:center;justify-content:center;padding:2rem;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--card-bg);border:1px solid var(--border);border-radius:6px;max-width:620px;width:100%;padding:2.5rem;position:relative;box-shadow:var(--shadow-hover);animation:fadeUp 0.3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--muted);}
+.modal h3{font-size:1.1rem;color:var(--navy);margin-bottom:0.5rem;line-height:1.5;}
+.modal-meta{font-size:0.78rem;color:var(--terra);margin-bottom:1.2rem;font-family:'Inter',sans-serif;}
+.modal-abstract{font-size:0.9rem;color:var(--muted);line-height:1.75;margin-bottom:1.5rem;}
+
+/* TEACHING */
+.teaching-tabs{display:flex;border-bottom:1px solid var(--border);margin:2rem 0 2.5rem;}
+.ttab{padding:0.7rem 1.5rem;font-size:0.83rem;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.2s;font-family:'Inter',sans-serif;font-weight:500;}
+.ttab.active,.ttab:hover{color:var(--navy);border-bottom-color:var(--navy);}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.5rem;}
+.course-card{background:var(--card-bg);border:1px solid var(--border);border-radius:4px;padding:1.8rem;transition:all 0.3s;cursor:pointer;}
+.course-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:var(--navy);}
+.course-icon{font-size:2rem;margin-bottom:1rem;}
+.course-card h4{font-family:'Playfair Display',serif;font-size:1rem;color:var(--navy);margin-bottom:0.5rem;}
+.course-card p{font-size:0.83rem;color:var(--muted);line-height:1.6;}
+.course-meta{margin-top:1rem;font-size:0.72rem;color:var(--muted);font-family:'Inter',sans-serif;}
+.accordion{margin-top:2rem;}
+.acc-item{border:1px solid var(--border);border-radius:3px;margin-bottom:0.5rem;overflow:hidden;}
+.acc-header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem;cursor:pointer;background:var(--card-bg);transition:background 0.2s;}
+.acc-header:hover{background:var(--bg3);}
+.acc-header h4{font-family:'Inter',sans-serif;font-size:0.9rem;font-weight:500;color:var(--text);}
+.acc-arrow{color:var(--muted);transition:transform 0.3s;font-size:0.8rem;}
+.acc-item.open .acc-arrow{transform:rotate(180deg);}
+.acc-body{display:none;padding:1rem 1.5rem 1.5rem;font-size:0.85rem;color:var(--muted);background:var(--bg);}
+.acc-item.open .acc-body{display:block;}
+
+/* DUSHUNCE */
+.dushunce-tabs{display:flex;gap:0;border-bottom:1px solid rgba(255,255,255,0.25);margin:1.5rem 0 2.5rem;}
+.dtab{padding:0.75rem 2rem;font-size:0.88rem;color:rgba(255,255,255,0.6);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.2s;font-family:'Inter',sans-serif;font-weight:500;}
+.dtab.active,.dtab:hover{color:#fff;border-bottom-color:#fff;}
+.blog-filter-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:2rem;}
+.bftag{padding:0.35rem 1rem;border:1px solid rgba(255,255,255,0.3);border-radius:2px;font-size:0.75rem;cursor:pointer;font-family:'Inter',sans-serif;color:rgba(255,255,255,0.7);transition:all 0.2s;background:transparent;}
+.bftag:hover,.bftag.active{border-color:#fff;color:#fff;background:rgba(255,255,255,0.12);}
+.blog-card{background:var(--card-bg);border:1px solid var(--border);border-radius:4px;padding:2rem;transition:all 0.3s;cursor:pointer;}
+.blog-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);}
+.blog-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;}
+.reading-time{font-size:0.72rem;color:var(--muted);font-family:'Inter',sans-serif;}
+.blog-card h3{font-size:1.1rem;color:var(--navy);line-height:1.45;margin-bottom:0.7rem;}
+.blog-card p{font-size:0.88rem;color:var(--muted);line-height:1.7;}
+.blockquote-demo{border-left:3px solid var(--terra);padding:0.8rem 1.2rem;margin:1.2rem 0;background:rgba(192,92,70,0.05);border-radius:0 4px 4px 0;}
+.blockquote-demo p{font-family:'Playfair Display',serif;font-style:italic;font-size:0.92rem;color:var(--text);}
+.kose-box{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:4px;padding:3rem;text-align:center;}
+.kose-box h3{font-size:1.2rem;color:#fff;margin-bottom:0.8rem;}
+.kose-box p{color:rgba(255,255,255,0.75);font-size:0.9rem;max-width:480px;margin:0 auto 1.5rem;}
+.kose-box .btn-outline{border-color:#fff;color:#fff;}
+.kose-box .btn-outline:hover{background:#fff;color:var(--navy);}
+
+/* YOUTUBE */
+.yt-badge{display:inline-flex;align-items:center;gap:0.4rem;background:#ff0000;color:#fff;font-family:'Inter',sans-serif;font-size:0.68rem;font-weight:700;padding:0.2rem 0.7rem;border-radius:2px;margin-bottom:1.2rem;letter-spacing:0.5px;}
+.yt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.5rem;margin-top:1.5rem;}
+.yt-card{background:var(--card-bg);border:1px solid var(--border);border-radius:4px;overflow:hidden;transition:all 0.3s;cursor:pointer;}
+.yt-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);}
+.yt-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;}
+.yt-ph{width:100%;aspect-ratio:16/9;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--muted);}
+.yt-info{padding:1.2rem;}
+.yt-info h4{font-family:'Playfair Display',serif;font-size:0.95rem;color:var(--navy);margin-bottom:0.4rem;line-height:1.4;}
+.yt-info p{font-size:0.78rem;color:var(--muted);}
+#yt-status{font-size:0.82rem;color:rgba(255,255,255,0.7);font-family:'Inter',sans-serif;margin-top:1rem;}
+
+/* SUBSCRIBE */
+.subscribe-box{background:rgba(0,0,0,0.2);border-radius:4px;padding:3rem;text-align:center;margin-top:3rem;}
+.subscribe-box h3{font-family:'Playfair Display',serif;color:#fff;font-size:1.4rem;margin-bottom:0.5rem;}
+.subscribe-box p{color:rgba(255,255,255,0.65);font-size:0.88rem;margin-bottom:1.5rem;}
+.sub-form{display:flex;gap:0.8rem;max-width:400px;margin:0 auto;flex-wrap:wrap;justify-content:center;}
+.sub-form input{flex:1;min-width:200px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:0.7rem 1rem;border-radius:3px;font-family:'Inter',sans-serif;font-size:0.85rem;outline:none;}
+.sub-form input::placeholder{color:rgba(255,255,255,0.4);}
+.sub-form button{background:var(--terra);color:#fff;border:none;padding:0.7rem 1.5rem;border-radius:3px;font-family:'Inter',sans-serif;font-size:0.85rem;cursor:pointer;font-weight:500;}
+.sub-form button:hover{background:var(--terra2);}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem;}
+@media(max-width:640px){.contact-grid{grid-template-columns:1fr;gap:2rem;}}
+.c-links{display:flex;flex-direction:column;gap:1rem;}
+.c-link{display:flex;align-items:center;gap:1rem;background:var(--card-bg);border:1px solid var(--border);border-radius:3px;padding:1rem 1.3rem;text-decoration:none;color:var(--text);transition:all 0.2s;}
+.c-link:hover{border-color:var(--navy);transform:translateX(3px);}
+.c-link .ic{font-size:1.2rem;}
+.c-link-text{font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:500;}
+.c-link small{color:var(--muted);font-size:0.72rem;display:block;}
+.form-box{background:var(--card-bg);border:1px solid var(--border);border-radius:4px;padding:2.5rem;}
+.form-box h3{font-size:1.1rem;color:var(--navy);margin-bottom:1.5rem;}
+input,textarea{background:var(--bg);border:1px solid var(--border);color:var(--text);padding:0.75rem 1rem;border-radius:3px;font-family:'Inter',sans-serif;font-size:0.88rem;outline:none;width:100%;transition:border-color 0.2s;}
+input:focus,textarea:focus{border-color:var(--navy);}
+
+/* AI BOT */
+#ai-btn{position:fixed;bottom:2rem;left:2rem;z-index:200;background:var(--terra);color:#fff;border:none;border-radius:50px;padding:0.7rem 1.3rem;font-family:'Inter',sans-serif;font-size:0.82rem;font-weight:500;cursor:pointer;box-shadow:var(--shadow-hover);display:flex;align-items:center;gap:0.5rem;transition:background 0.2s;}
+#ai-btn:hover{background:var(--terra2);}
+#ai-chat{position:fixed;bottom:5.5rem;left:2rem;z-index:200;width:340px;background:var(--card-bg);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-hover);display:none;flex-direction:column;overflow:hidden;max-height:480px;}
+#ai-chat.open{display:flex;}
+.ai-header{background:var(--navy);color:#fff;padding:1rem 1.2rem;display:flex;align-items:center;justify-content:space-between;}
+.ai-header h4{font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:500;}
+.ai-close{background:none;border:none;color:rgba(255,255,255,0.7);cursor:pointer;font-size:1.1rem;}
+.ai-messages{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:0.8rem;min-height:200px;}
+.ai-msg{max-width:88%;padding:0.7rem 1rem;border-radius:10px;font-size:0.83rem;line-height:1.55;font-family:'Inter',sans-serif;}
+.ai-msg.bot{background:var(--bg2);color:#fff;border-radius:10px 10px 10px 2px;}
+.ai-msg.user{background:var(--navy);color:#fff;align-self:flex-end;border-radius:10px 10px 2px 10px;}
+.ai-input-row{display:flex;gap:0.5rem;padding:0.8rem;border-top:1px solid var(--border);}
+.ai-input-row input{padding:0.6rem 0.9rem;font-size:0.82rem;border-radius:6px;}
+.ai-send{background:var(--navy);color:#fff;border:none;border-radius:6px;padding:0.6rem 1rem;cursor:pointer;font-size:0.82rem;font-family:'Inter',sans-serif;white-space:nowrap;transition:background 0.2s;}
+.ai-send:hover{background:var(--terra);}
+
+footer{background:var(--navy);color:rgba(255,255,255,0.5);font-family:'Inter',sans-serif;font-size:0.8rem;padding:2.5rem;text-align:center;}
+footer a{color:rgba(255,255,255,0.7);text-decoration:none;transition:color 0.2s;}
+footer a:hover{color:#fff;}
+.footer-links{display:flex;gap:1.5rem;justify-content:center;margin-bottom:1rem;flex-wrap:wrap;}
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+.loader{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.8s linear infinite;margin-right:0.5rem;vertical-align:middle;}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:768px){nav{padding:0 1.2rem;}.nav-links{display:none;}section{padding:4rem 1.2rem;}#ai-chat{width:calc(100vw - 2rem);left:1rem;}}
+</style>
+</head>
+<body>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <p class="card-tag" id="modal-tag"></p>
+    <h3 id="modal-title"></h3>
+    <p class="modal-meta" id="modal-meta"></p>
+    <p class="modal-abstract" id="modal-abstract"></p>
+    <div id="modal-footer" style="display:flex;gap:1rem;flex-wrap:wrap;"></div>
+  </div>
+</div>
+
+<!-- AI BOT -->
+<button id="ai-btn" onclick="toggleChat()">💬 Sual ver</button>
+<div id="ai-chat">
+  <div class="ai-header">
+    <h4>🤖 Tural Osman — Köməkçi</h4>
+    <button class="ai-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="ai-messages" id="ai-messages">
+    <div class="ai-msg bot">Salam! Bu sayt haqqında suallarınızı cavablandırmaqdan məmnuniyyət duyaram.</div>
+  </div>
+  <div class="ai-input-row">
+    <input type="text" id="ai-input" placeholder="Sualınızı yazın..." onkeydown="if(event.key==='Enter')sendMsg()">
+    <button class="ai-send" onclick="sendMsg()">Göndər</button>
+  </div>
+</div>
+
+<!-- BACK TO TOP -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#hero">
+    <div class="logo-name">Tural Osman</div>
+    <div class="logo-sub">Tədris · Tədqiqat · Düşüncə</div>
+  </a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#about">Haqqımda</a></li>
+      <li><a href="#academic">Akademik</a></li>
+      <li><a href="#teaching">Tədris</a></li>
+      <li><a href="#dushunce">Düşüncə</a></li>
+      <li><a href="#contact">Əlaqə</a></li>
+    </ul>
+    <button class="theme-btn" id="theme-btn">🌙</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="hero">
+  <div class="hero-bg-text">T</div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">HUMANİTAR ELMİ FƏALİYYƏT</div>
+    <h1>Tural <span style="color:var(--terra)">Osman</span></h1>
+    <p class="hero-title-sub">UNEC · Bakı · Azərbaycan</p>
+    <div class="hero-quote-box">
+      <blockquote>"Asanlaşdırın, çətinləşdirməyin; müjdələyin, nifrət etdirməyin."</blockquote>
+      <div class="hadith-src">— Muhamməd Peyğəmbər</div>
+    </div>
+    <div class="hero-btns">
+      <a class="btn btn-terra" href="#teaching">Tədris materialları</a>
+      <a class="btn" href="#academic" style="background:#2D6A4F;color:#fff;">Tədqiqatlar</a>
+      <a class="btn btn-primary" href="#dushunce">Düşüncələr</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container fade-in">
+    <p class="section-eyebrow">Haqqımda</p>
+    <h2 class="section-title">Kimliyim</h2>
+    <div class="about-grid">
+      <div class="about-img">
+        <img src="https://drive.google.com/thumbnail?id=1J68F3OXSGlAhIGMgvhPWFBryULDbJDaB&sz=w600" alt="Tural Osman">
+      </div>
+      <div class="about-text">
+        <p>Hər kəsi bu saytımda salamlayıram. Mən, Azərbaycan Dövlət İqtisad Universitetində (UNEC) tədris və tədqiqat fəaliyyəti ilə məşğul olan bir müəlliməm.</p>
+        <p>Bu sayt, tələbələr üçün tədris vəsaitlərinin əlçatanlılığını təmin etmək, şəxsi tədqiqat materiallarımı sistemləşdirərək yerləşdirmək və humanitar elmi sahədə şəxsi maraq dairəmə girən fəlsəfi, teoloji, iqtisadi kimi bir çox sahələri birləşdirən, bir növ disiplinlər üstü olan və müasir dünyanın düşüncə arxitekturasını əhatə edən şəxsi düşüncəmə aid yazılarımı ifadə etməkdir.</p>
+        <p>Hər birinizə uğurlar arzulayıram.</p>
+        <div class="tags">
+          <span class="tag">İqtisadiyyat</span>
+          <span class="tag">Humanitar elmlər</span>
+          <span class="tag">Rəqəmsal iqtisadiyyat</span>
+          <span class="tag">Akademik yazı</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACADEMIC -->
+<section id="academic" class="section-research">
+  <div class="container fade-in">
+    <p class="section-eyebrow">Akademik fəaliyyət</p>
+    <h2 class="section-title">Tədqiqat və nəşrlər</h2>
+    <p class="section-desc">Referatlı jurnallarda dərc olunmuş elmi məqalələr, konfrans məruzələri və davam edən tədqiqatlar.</p>
+    <div class="cards">
+      <div class="card" onclick="openModal({tag:'Nəşr · Rəylənmiş jurnal · 2025',title:'Azərbaycanın rəqəmsal transformasiyası: rəqəmsal iqtisadiyyatın inkişafının problemləri və perspektivləri',meta:'S. T. Abasova, T. Osmanov · EGSW Journal · İyun 2025',abstract:'Məqalədə Azərbaycanda rəqəmsal iqtisadiyyatın əsas determinantlarının mövcud vəziyyəti təhlil edilmiş, İKT-nin regiondakı digər ölkələrlə müqayisədə iqtisadiyyatdakı rolu qiymətləndirilmişdir. Rəqəmsal transformasiyanın qarşısındakı struktur maneələr müəyyən edilmiş, inkişaf perspektivləri üzrə siyasət tövsiyələri hazırlanmışdır.',link:'https://egswjournal.az/index.php/egsw/az/article/view/16/3'})">
+        <p class="card-tag">Nəşr · 2025</p>
+        <div style="margin-bottom:0.8rem;"><span class="badge badge-egsw">EGSW</span></div>
+        <h3>Azərbaycanın rəqəmsal transformasiyası: rəqəmsal iqtisadiyyatın inkişafının problemləri və perspektivləri</h3>
+        <p>S. T. Abasova, T. Osmanov. Rəqəmsal iqtisadiyyatın determinantları, İKT-nin rolu, struktur maneələr və inkişaf perspektivləri.</p>
+        <p class="card-date">İyun 2025 · EGSW Journal</p>
+        <span class="card-link">Xülasəyə bax →</span>
+      </div>
+      <div class="card">
+        <p class="card-tag">Tədqiqat sahəsi · Davam edir</p>
+        <h3>Azərbaycan iqtisadiyyatının struktural inkişafı</h3>
+        <p>Neft gəlirlərindən iqtisadi şaxələndirməyə keçid prosesinin makroiqtisadi modelləşdirilməsi.</p>
+        <p class="card-date">Davam edir</p>
+      </div>
+      <div class="card">
+        <p class="card-tag">Konfranslar</p>
+        <h3>Beynəlxalq konfrans iştirakı</h3>
+        <p>Təqdim edilmiş məruzələr, konfrans materialları əlavə ediləcək.</p>
+        <p class="card-date">—</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHING -->
+<section id="teaching">
+  <div class="container fade-in">
+    <p class="section-eyebrow">Tədris fəaliyyəti</p>
+    <h2 class="section-title">Universitetdə tədris</h2>
+    <p class="section-desc">Tələbələr üçün kurs materialları, mühazirə qeydləri, tapşırıqlar və imtahan hazırlığı.</p>
+    <div class="teaching-tabs">
+      <div class="ttab active" onclick="switchTeachTab(this,'courses')">Kurslar</div>
+      <div class="ttab" onclick="switchTeachTab(this,'materials')">Materiallar</div>
+    </div>
+    <div id="tab-courses">
+      <div class="course-grid">
+        <div class="course-card"><div class="course-icon">📊</div><h4>Makroiqtisadiyyat</h4><p>Milli gəlir, məşğulluq, inflyasiya, pul və maliyyə siyasəti.</p><p class="course-meta">UNEC · Bakalavr</p></div>
+        <div class="course-card"><div class="course-icon">📈</div><h4>Mikroiqtisadiyyat</h4><p>İstehlakçı davranışı, bazar tarazlığı, firma nəzəriyyəsi.</p><p class="course-meta">UNEC · Bakalavr</p></div>
+        <div class="course-card"><div class="course-icon">📖</div><h4>İqtisadi nəzəriyyə</h4><p>Klassik, neoklassik və müasir iqtisadi məktəblər.</p><p class="course-meta">UNEC · Bakalavr</p></div>
+        <div class="course-card"><div class="course-icon">🗂️</div><h4>Metodiki materiallar</h4><p>Seminar tapşırıqları, kurs işi qaydaları, imtahan hazırlığı.</p><p class="course-meta">Bütün kurslar</p></div>
+      </div>
+    </div>
+    <div id="tab-materials" style="display:none;">
+      <div class="accordion">
+        <div class="acc-item"><div class="acc-header" onclick="toggleAcc(this)"><h4>Həftə 1 — İqtisadiyyata giriş</h4><span class="acc-arrow">▼</span></div><div class="acc-body">Mühazirə materialları əlavə ediləcək.</div></div>
+        <div class="acc-item"><div class="acc-header" onclick="toggleAcc(this)"><h4>Həftə 2 — Tələb və təklif</h4><span class="acc-arrow">▼</span></div><div class="acc-body">Mühazirə materialları əlavə ediləcək.</div></div>
+        <div class="acc-item"><div class="acc-header" onclick="toggleAcc(this)"><h4>Həftə 3 — İstehsal nəzəriyyəsi</h4><span class="acc-arrow">▼</span></div><div class="acc-body">Mühazirə materialları əlavə ediləcək.</div></div>
+        <div class="acc-item"><div class="acc-header" onclick="toggleAcc(this)"><h4>Test bankı — İmtahan hazırlığı</h4><span class="acc-arrow">▼</span></div><div class="acc-body">Test sualları əlavə ediləcək.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DUSHUNCE -->
+<section id="dushunce" class="section-alt">
+  <div class="container fade-in">
+    <p class="section-eyebrow">Yaradıcı fəaliyyət</p>
+    <h2 class="section-title">Düşüncə</h2>
+    <p class="section-desc">Fəlsəfi düşüncələr, teoloji tədqiqatlar, geopolitik təhlillər və şəxsi müşahidələr.</p>
+    <div class="dushunce-tabs">
+      <div class="dtab active" onclick="switchDTab(this,'kose')">Köşə</div>
+      <div class="dtab" onclick="switchDTab(this,'agacdelen')">Blog — Ağacdələn</div>
+    </div>
+
+    <div id="panel-kose">
+      <div class="kose-box">
+        <h3>Köşə — tezliklə</h3>
+        <p>Bu bölmədə Ağacdələn blogundan müstəqil olaraq birbaşa bu sayta yazıb yayımlayacağım məqalələr, fikirlər və esselər yer alacaq.</p>
+        <a class="btn btn-outline" href="#contact">Xəbərdar olmaq üçün əlaqə saxlayın</a>
+      </div>
+    </div>
+
+    <div id="panel-agacdelen" style="display:none;">
+      <div class="blog-filter-tags">
+        <span class="bftag active" onclick="filterBlog(this,'all')">Hamısı</span>
+        <span class="bftag" onclick="filterBlog(this,'teologiya')">Teologiya</span>
+        <span class="bftag" onclick="filterBlog(this,'felsefe')">Fəlsəfə</span>
+        <span class="bftag" onclick="filterBlog(this,'tercume')">Tərcümələr</span>
+        <span class="bftag" onclick="filterBlog(this,'edebiyyat')">Ədəbiyyat</span>
+        <span class="bftag" onclick="filterBlog(this,'siyaset')">Siyasət</span>
+      </div>
+      <div class="cards" id="blog-cards">
+        <div class="blog-card" data-cat="teologiya" onclick="window.open('https://tural-osman.blogspot.com/2025/10/tovratda-v-incild-muhammdin-sav-v-onun.html','_blank')">
+          <div class="blog-card-top"><span class="card-tag">Teologiya · Müqayisəli din</span><span class="reading-time">⏱ ~12 dəq</span></div>
+          <h3>Tövratda və İncildə Muhammədin (s.a.v) müjdələnməsi</h3>
+          <p>Xristyan, Yəhudi və Şiəliyə rəddiyyə. Paraklit, Periklutos və Kedar məsələləri.</p>
+          <div class="blockquote-demo"><p>"Biz sənə yalnız aləmlərə rəhmət olaraq göndərdik." — Ənbiya, 107</p></div>
+          <p class="card-date">Oktyabr 2025</p>
+          <a class="card-link" href="https://tural-osman.blogspot.com/2025/10/tovratda-v-incild-muhammdin-sav-v-onun.html" target="_blank">Oxu →</a>
+        </div>
+        <div class="blog-card" data-cat="edebiyyat tercume" onclick="window.open('https://tural-osman.blogspot.com/2012/02/qara-pisik-edgar-allan-poe.html','_blank')">
+          <div class="blog-card-top"><span class="card-tag">Ədəbiyyat · Tərcümə</span><span class="reading-time">⏱ ~8 dəq</span></div>
+          <h3>Qara Pişik — Edgar Allan Poe</h3>
+          <p>Dünya klassikasından Azərbaycan dilinə tərcümə.</p>
+          <p class="card-date">Fevral 2012</p>
+          <a class="card-link" href="https://tural-osman.blogspot.com/2012/02/qara-pisik-edgar-allan-poe.html" target="_blank">Oxu →</a>
+        </div>
+        <div class="blog-card" data-cat="tercume" onclick="window.open('http://tural-osman.blogspot.com/2021/09/trcumlrim.html','_blank')">
+          <div class="blog-card-top"><span class="card-tag">Tərcümələr</span><span class="reading-time">⏱ Kolleksiya</span></div>
+          <h3>Bütün tərcümələrim</h3>
+          <p>Dünya ədəbiyyatından Azərbaycan dilinə çevrilmiş ədəbi, fəlsəfi və dini mətnlər.</p>
+          <p class="card-date">2021</p>
+          <a class="card-link" href="http://tural-osman.blogspot.com/2021/09/trcumlrim.html" target="_blank">Oxu →</a>
+        </div>
+      </div>
+
+      <hr class="section-divider">
+      <p class="section-eyebrow" style="margin-top:0;">YouTube</p>
+      <h3 class="yt-section-title" style="font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:0.5rem;">Son videolar</h3>
+      <p class="section-desc">Azərbaycan dilində humanitar sahə üzrə intelektual diskurs.</p>
+      <div style="margin-top:1rem;"><span class="yt-badge">▶ YOUTUBE</span></div>
+      <div id="yt-status"><span class="loader"></span>Videolar yüklənir...</div>
+      <div class="yt-grid" id="yt-grid"></div>
+      <div style="text-align:center;margin-top:2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a class="btn" href="https://www.youtube.com/@turalosman391" target="_blank" style="border:1.5px solid #fff;color:#fff;background:transparent;">Kanala bax →</a>
+        <a class="btn" href="https://tural-osman.blogspot.com/" target="_blank" style="border:1.5px solid #fff;color:#fff;background:transparent;">Bütün yazılar →</a>
+      </div>
+      <div class="subscribe-box">
+        <h3>Yeni yazılardan xəbərdar olun</h3>
+        <p>Yeni esse, tədqiqat və ya video paylaşıldıqda ilk siz bilin.</p>
+        <form class="sub-form" name="subscribe" method="POST" data-netlify="true">
+          <input type="hidden" name="form-name" value="subscribe">
+          <input type="email" placeholder="E-poçt ünvanınız" name="email" required>
+          <button type="submit">Abunə ol</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container fade-in">
+    <p class="section-eyebrow">Əlaqə</p>
+    <h2 class="section-title">Mənimlə əlaqə saxlayın</h2>
+    <div class="contact-grid">
+      <div>
+        <p style="color:var(--muted);font-size:0.95rem;margin-bottom:1.8rem;line-height:1.75;">Akademik əməkdaşlıq, tədris məsləhəti və ya sadəcə fikir mübadiləsi üçün əlaqə saxlaya bilərsiniz.</p>
+        <div class="c-links">
+          <a class="c-link" href="mailto:turalosmanto9@gmail.com"><span class="ic">📧</span><div><span class="c-link-text">Şəxsi e-poçt</span><small>turalosmanto9@gmail.com</small></div></a>
+          <a class="c-link" href="mailto:osmanov.tural@unec.edu.az"><span class="ic">🏛️</span><div><span class="c-link-text">Korporativ e-poçt</span><small>osmanov.tural@unec.edu.az · UNEC</small></div></a>
+          <a class="c-link" href="https://www.linkedin.com/in/tural-osmanov-02a137bb/" target="_blank"><span class="ic">💼</span><div><span class="c-link-text">LinkedIn</span><small>tural-osmanov</small></div></a>
+          <a class="c-link" href="https://www.youtube.com/@turalosman391" target="_blank"><span class="ic">▶️</span><div><span class="c-link-text">YouTube Kanalı</span><small>Tural Osman | تورال عثمان</small></div></a>
+          <a class="c-link" href="https://tural-osman.blogspot.com/" target="_blank"><span class="ic">✍️</span><div><span class="c-link-text">Ağacdələn Blog</span><small>2012-dən bəri yazılar</small></div></a>
+        </div>
+      </div>
+      <div class="form-box">
+        <h3>Sürətli mesaj</h3>
+        <form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" style="display:flex;flex-direction:column;gap:1rem;">
+          <input type="hidden" name="form-name" value="contact">
+          <input type="hidden" name="bot-field">
+          <input type="text" placeholder="Adınız" name="name" required>
+          <input type="email" placeholder="E-poçt" name="email" required>
+          <textarea rows="4" placeholder="Mesajınız..." name="message" required></textarea>
+          <button type="submit" class="btn btn-primary" style="border:none;cursor:pointer;">Göndər</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-links">
+    <a href="#hero">Ana səhifə</a>
+    <a href="#about">Haqqımda</a>
+    <a href="#academic">Akademik</a>
+    <a href="#teaching">Tədris</a>
+    <a href="#dushunce">Düşüncə</a>
+    <a href="#contact">Əlaqə</a>
+  </div>
+  <p>© 2025 Tural Osman · Bütün hüquqlar qorunur · <a href="https://tural-osman.blogspot.com/">Ağacdələn</a></p>
+</footer>
+
+<script>
+// THEME
+document.getElementById('theme-btn').addEventListener('click', () => {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+  document.getElementById('theme-btn').textContent = dark ? '🌙' : '☀️';
+});
+
+// BACK TO TOP
+window.addEventListener('scroll', () => {
+  document.getElementById('back-top').classList.toggle('visible', window.scrollY > 400);
+});
+
+// FADE IN
+const obs = new IntersectionObserver(els => els.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), {threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+// MODAL
+function openModal(d) {
+  document.getElementById('modal-tag').textContent = d.tag;
+  document.getElementById('modal-title').textContent = d.title;
+  document.getElementById('modal-meta').textContent = d.meta;
+  document.getElementById('modal-abstract').textContent = d.abstract;
+  document.getElementById('modal-footer').innerHTML = `<a class="btn btn-primary" href="${d.link}" target="_blank" style="font-size:0.82rem;padding:0.6rem 1.4rem;">Tam mətni oxu →</a>`;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+
+// ACCORDION
+function toggleAcc(h) { h.parentElement.classList.toggle('open'); }
+
+// TEACHING TABS
+function switchTeachTab(el, tab) {
+  document.querySelectorAll('.ttab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-courses').style.display = tab==='courses' ? 'block' : 'none';
+  document.getElementById('tab-materials').style.display = tab==='materials' ? 'block' : 'none';
+}
+
+// DUSHUNCE TABS
+function switchDTab(el, tab) {
+  document.querySelectorAll('.dtab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('panel-kose').style.display = tab==='kose' ? 'block' : 'none';
+  document.getElementById('panel-agacdelen').style.display = tab==='agacdelen' ? 'block' : 'none';
+}
+
+// BLOG FILTER
+function filterBlog(el, cat) {
+  document.querySelectorAll('.bftag').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('#blog-cards .blog-card').forEach(c => {
+    c.style.display = (cat==='all' || c.dataset.cat.includes(cat)) ? 'block' : 'none';
+  });
+}
+
+// YOUTUBE
+async function loadYT() {
+  const id = 'UC2DjwrU3OlHHQMFUqow-9xg';
+  const url = `https://api.allorigins.win/get?url=${encodeURIComponent('https://www.youtube.com/feeds/videos.xml?channel_id='+id)}`;
+  const grid = document.getElementById('yt-grid');
+  const status = document.getElementById('yt-status');
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    const xml = new DOMParser().parseFromString(data.contents, 'text/xml');
+    const entries = xml.querySelectorAll('entry');
+    if(!entries.length) throw new Error();
+    status.style.display = 'none';
+    Array.from(entries).slice(0,6).forEach(entry => {
+      const title = entry.querySelector('title')?.textContent || 'Video';
+      const link = entry.querySelector('link')?.getAttribute('href') || '#';
+      const pub = entry.querySelector('published')?.textContent || '';
+      const vid = entry.querySelector('videoId')?.textContent || (link.match(/v=([^&]+)/)?.[1]) || '';
+      const date = pub ? new Date(pub).toLocaleDateString('az-AZ',{year:'numeric',month:'long'}) : '';
+      const card = document.createElement('div');
+      card.className = 'yt-card';
+      card.onclick = () => window.open(link,'_blank');
+      card.innerHTML = vid ? `<img class="yt-thumb" src="https://i.ytimg.com/vi/${vid}/mqdefault.jpg" alt="${title}" loading="lazy">` : `<div class="yt-ph">▶</div>`;
+      card.innerHTML += `<div class="yt-info"><h4>${title}</h4><p>${date}</p></div>`;
+      grid.appendChild(card);
+    });
+  } catch {
+    status.innerHTML = `<span>Videolar yüklənə bilmədi. <a href="https://www.youtube.com/@turalosman391" target="_blank" style="color:#fff;text-decoration:underline;">Kanala bax →</a></span>`;
+  }
+}
+loadYT();
+
+// AI BOT
+let chatOpen = false;
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById('ai-chat').classList.toggle('open', chatOpen);
+  if(chatOpen) document.getElementById('ai-input').focus();
+}
+const siteContext = `Sen Tural Osmanın şəxsi saytının köməkçisisin. UNEC-də iqtisadiyyat müəllimi və tədqiqatçısıdır. Tədris etdiyi fənlər: Makroiqtisadiyyat, Mikroiqtisadiyyat, İqtisadi nəzəriyyə. 2025-ci ildə EGSW Jurnalında "Azərbaycanın rəqəmsal transformasiyası" məqaləsi dərc olunub. Blogu "Ağacdələn" 2012-dən fəaliyyət göstərir. YouTube: youtube.com/@turalosman391. LinkedIn: linkedin.com/in/tural-osmanov-02a137bb. Email: osmanov.tural@unec.edu.az. Yalnız Azərbaycan dilində cavab ver. Qısa və dəqiq ol.`;
+const aiHistory = [];
+async function sendMsg() {
+  const inp = document.getElementById('ai-input');
+  const msg = inp.value.trim();
+  if(!msg) return;
+  inp.value = '';
+  addMsg(msg, 'user');
+  aiHistory.push({role:'user', content: msg});
+  const typing = addMsg('Yazır...', 'bot');
+  try {
+    const res = await fetch('/.netlify/functions/claude-proxy', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({system: siteContext, messages: aiHistory})
+    });
+    if(!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    const reply = data.content?.find(b=>b.type==='text')?.text || 'Cavab verə bilmədim.';
+    typing.remove();
+    addMsg(reply, 'bot');
+    aiHistory.push({role:'assistant', content: reply});
+  } catch(e) {
+    typing.remove();
+    addMsg('Xəta baş verdi. Sayt Netlify-ə yüklənəndən sonra bot tam işləyəcək.', 'bot');
+  }
+}
+function addMsg(text, type) {
+  const box = document.getElementById('ai-messages');
+  const div = document.createElement('div');
+  div.className = `ai-msg ${type}`;
+  div.textContent = text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+  return div;
+}
+</script>
+</body>
+</html>
